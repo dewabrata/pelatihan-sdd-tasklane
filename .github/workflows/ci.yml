@@ -1,0 +1,40 @@
+name: CI
+
+# Gerbang otomatis. Hasilnya selalu sama, tidak bisa berhalusinasi.
+# Dibahas di Sesi 8 (Materi S2.4).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19'
+          cache: npm
+
+      - name: Pasang dependency
+        run: npm ci
+
+      - name: Cari kredensial yang kebawa
+        run: |
+          if git ls-files | grep -E '(^\.env$|\.pem$|\.key$)'; then
+            echo "Ada berkas rahasia yang ter-track git"
+            exit 1
+          fi
+          echo "Aman"
+
+      - name: Build kontrak tipe
+        run: npm run build
+
+      - name: Periksa tipe
+        run: npm run lint
+
+      - name: Jalankan test
+        run: npm test

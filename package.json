@@ -1,0 +1,27 @@
+{
+  "name": "tasklane",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Repo latihan Spec-Driven Development dengan Claude Code — PT Kreasindo Cipta Teknologi",
+  "workspaces": [
+    "packages/shared",
+    "packages/api",
+    "packages/web"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "build": "npm run build --workspace packages/shared",
+    "dev": "npm run dev --workspace packages/api & npm run dev --workspace packages/web",
+    "dev:api": "npm run dev --workspace packages/api",
+    "dev:web": "npm run dev --workspace packages/web",
+    "test": "vitest run",
+    "lint": "tsc --noEmit -p packages/shared && tsc --noEmit -p packages/api && tsc --noEmit -p packages/web"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}

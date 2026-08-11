@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# setelan pribadi Claude Code — jangan di-commit
+.claude/settings.local.json
+
+# berkas rahasia — jangan pernah di-commit
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
