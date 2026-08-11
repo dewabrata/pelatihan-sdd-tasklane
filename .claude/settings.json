@@ -1,4 +1,18 @@
 {
-  "_catatan": "Berkas ini sengaja masih kosong. Isinya Anda susun sendiri di Sesi 2 (Materi S1.2). Setelah diisi, berkas ini ikut di-commit dan berlaku untuk semua orang yang clone repo ini.",
-  "permissions": {}
+  "permissions": {
+    "defaultMode": "plan",
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./**/credentials*)",
+      "Read(./**/*.sql)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(npm publish:*)"
+    ]
+  }
 }
