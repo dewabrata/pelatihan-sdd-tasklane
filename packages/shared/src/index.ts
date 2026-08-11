@@ -1,13 +1,50 @@
 // packages/shared/src/index.ts
 //
-// Ini kontrak tipe bersama antara API dan Web.
-//
-// SENGAJA MASIH KOSONG.
-// Isinya Anda susun sendiri di Sesi 4 (Materi S1.4), diturunkan dari
-// spesifikasi yang Anda tulis di Sesi 3.
-//
-// Satu aturan yang berlaku sejak sekarang:
-// tipe domain HANYA didefinisikan di berkas ini. Jangan pernah
-// menyalinnya ke packages/api atau packages/web.
+// Kontrak tipe bersama antara API dan Web.
+// ATURAN: tipe domain HANYA didefinisikan di sini. Jangan pernah disalin
+// ke packages/api atau packages/web.
 
-export const SHARED_PACKAGE_READY = true;
+export type TaskStatus = 'todo' | 'doing' | 'done';
+export type FolderType = 'personal' | 'shared';
+
+export const TASK_STATUSES: readonly TaskStatus[] = ['todo', 'doing', 'done'];
+
+export interface Folder {
+  id: string;
+  name: string;
+  type: FolderType;
+  ownerId: string;
+}
+
+export interface Task {
+  id: string;
+  folderId: string;
+  title: string;
+  description: string | null;
+  assigneeId: string | null;
+  deadline: string | null; // ISO 8601, tanggal saja
+  status: TaskStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface User {
+  id: string;
+  name: string;
+}
+
+export type ErrorCode = 'VALIDATION_ERROR' | 'NOT_FOUND' | 'FORBIDDEN';
+
+export interface ApiError {
+  error: {
+    code: ErrorCode;
+    message: string;
+  };
+}
+
+export type CreateTaskInput = Pick<Task, 'folderId' | 'title'> &
+  Partial<Pick<Task, 'description' | 'assigneeId' | 'deadline' | 'status'>>;
+
+export type UpdateTaskInput = Partial<
+  Pick<Task, 'title' | 'description' | 'assigneeId' | 'deadline' | 'status' | 'folderId'>
+>;
