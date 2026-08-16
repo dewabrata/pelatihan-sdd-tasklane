@@ -1,30 +1,50 @@
-import { useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { RequireAuth } from './components/RequireAuth';
+import { LoginPage } from './pages/LoginPage';
+import { FolderListPage } from './pages/FolderListPage';
+import { BoardPage } from './pages/BoardPage';
+import { ArchivePage } from './pages/ArchivePage';
+import { MyTasksPage } from './pages/MyTasksPage';
 
-// Halaman ini sengaja masih kosong.
-// Papan Kanban Anda bangun sendiri di Sesi 4 (Materi S1.4).
-
-export function App() {
-  const [api, setApi] = useState<string>('memeriksa...');
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((r) => r.json())
-      .then((d) => setApi(`terhubung (versi ${d.version})`))
-      .catch(() => setApi('tidak terhubung — jalankan npm run dev:api'));
-  }, []);
-
+export default function App() {
   return (
-    <main>
-      <h1>tasklane</h1>
-      <p className="muted">Repo latihan Spec-Driven Development</p>
-      <p>
-        Status API: <strong>{api}</strong>
-      </p>
-      <hr />
-      <p className="muted">
-        Papan Kanban belum ada. Anda yang membangunnya di Sesi 4, diturunkan
-        dari design.md dan tasks.md.
-      </p>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/masuk" element={<LoginPage />} />
+        <Route
+          path="/tugas-saya"
+          element={
+            <RequireAuth>
+              <MyTasksPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/folder"
+          element={
+            <RequireAuth>
+              <FolderListPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/folder/:folderId"
+          element={
+            <RequireAuth>
+              <BoardPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/folder/:folderId/arsip"
+          element={
+            <RequireAuth>
+              <ArchivePage />
+            </RequireAuth>
+          }
+        />
+        <Route path="*" element={<Navigate to="/tugas-saya" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }

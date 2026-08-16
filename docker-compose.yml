@@ -1,0 +1,40 @@
+# PostgreSQL untuk pengembangan lokal.
+#
+# Ada supaya tidak ada anggota tim yang perlu memasang PostgreSQL di mesinnya
+# sendiri. Ini BUKAN konfigurasi produksi — klien menjalankan aplikasi
+# on-premise dengan basis data yang dipasang dan dirawat tim IT mereka.
+#
+#   docker compose up -d
+#   DATABASE_URL=postgres://tasklane:tasklane@localhost:5435/tasklane
+#
+# Port di host sengaja 5433, bukan 5432: banyak mesin pengembang sudah
+# menjalankan PostgreSQL sendiri di 5432, dan container yang merebut port itu
+# akan gagal menyala tanpa penjelasan yang jelas. Di dalam container tetap 5432.
+#
+# Kredensial di bawah sengaja sederhana dan sengaja hanya mendengarkan di
+# localhost. Jangan pernah dipakai di luar mesin pengembang.
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: tasklane-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tasklane
+      POSTGRES_PASSWORD: tasklane
+      POSTGRES_DB: tasklane
+      # Zona waktu basis data dibiarkan UTC. Konversi ke WIB terjadi di lapisan
+      # tampilan, bukan di sini — lihat design.md Keputusan 12.
+      TZ: UTC
+    ports:
+      - '127.0.0.1:5435:5432'
+    volumes:
+      - tasklane-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U tasklane -d tasklane']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  tasklane-db-data:

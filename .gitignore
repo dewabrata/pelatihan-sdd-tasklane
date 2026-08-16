@@ -13,3 +13,6 @@ dist/
 secrets/
 *.pem
 *.key
+
+# lampiran yang diunggah — jangan pernah di-commit
+uploads/

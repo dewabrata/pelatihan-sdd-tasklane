@@ -1,0 +1,76 @@
+schema: spec-driven
+
+# Konteks proyek — ditunjukkan ke AI setiap kali artefak dibuat maupun
+# dikerjakan. Isinya sengaja pendek: yang panjang tidak terbaca.
+context: |
+  TaskLane — aplikasi pengelolaan tugas tim untuk satu organisasi.
+  Monorepo npm workspaces: packages/shared (tipe), packages/api (Express +
+  PostgreSQL + pg, SQL ditulis tangan), packages/web (Vite + React + Tailwind).
+
+  Aturan repo yang tidak bisa ditawar:
+  - Tipe domain HANYA didefinisikan di packages/shared. api dan web mengimpor,
+    tidak pernah menyalin atau mendefinisikan ulang.
+  - Bahasa: kode, komentar, pesan galat, dan antarmuka berbahasa Indonesia.
+    Nilai tersimpan juga Indonesia ('pribadi'/'tim', 'belum_dikerjakan').
+  - Waktu disimpan UTC, ditampilkan WIB. Konversi hanya di satu berkas.
+  - Setiap kegagalan API memakai bentuk ApiError yang sama. Rute tidak pernah
+    menyusun badan galatnya sendiri.
+
+  Pelajaran dari perubahan pertama, berlaku seterusnya:
+  Yang punya gerbang mekanis (tsc, uji) bertahan; yang hanya prosa melenceng.
+  Kalau sesuatu penting, beri ia cara untuk gagal.
+
+rules:
+  design:
+    - >-
+      Nilai konkret (warna, ukuran, jarak, nama berkas, nama kolom) harus punya
+      SUMBER yang bisa dibuka: berkas di repo, atau kutipan dari spec. Sebutkan
+      sumbernya di tempat nilai itu ditulis. Nilai tanpa sumber adalah asumsi,
+      dan asumsi ditandai [ASUMSI].
+    - >-
+      Aset acuan (ekspor desain, tangkapan layar, contoh data) disimpan di
+      openspec/changes/<nama>/assets/ dan dirujuk dari design.md — bukan di
+      folder sementara, bukan hanya di percakapan.
+    - >-
+      Setiap keputusan yang mahal dibatalkan harus menyebutkan apa yang berubah
+      kalau asumsinya salah, dan kira-kira seberapa mahal.
+    - >-
+      Alternatif yang ditolak ikut ditulis beserta alasannya, supaya tidak
+      digali ulang saat ada yang mengusulkannya kembali.
+
+  tasks:
+    - >-
+      Task antarmuka menyebut path berkas persis seperti di design.md. Kalau
+      saat mengerjakan ternyata struktur berbeda lebih baik, ubah design.md
+      lebih dulu — jangan menyimpang diam-diam lalu mencentang task-nya.
+    - >-
+      Setiap kelompok task yang menyentuh izin, uang, data yang tidak bisa
+      dipulihkan, atau kesetiaan pada acuan eksternal harus punya task uji
+      tersendiri. Bukan "diuji manual".
+    - >-
+      Task dicentang hanya setelah dijalankan dan lolos. Tipe yang lolos bukan
+      bukti bahwa perilakunya benar.
+
+operations:
+  apply:
+    guidance:
+      - >-
+        Sebelum menulis kode dari design.md, buka aset acuan di assets/ dan
+        salin nilainya dari sana. Jangan menulis nilai desain dari ingatan,
+        dan jangan "mendekatkan" nilai karena terlihat mirip — beda satu digit
+        pada satu warna sudah cukup membuat tampilannya terasa lain.
+      - >-
+        Kalau implementasi menyimpang dari design.md — berkas digabung, komponen
+        dilewati, pustaka diganti — laporkan penyimpangannya secara eksplisit
+        di ringkasan akhir, dan perbarui design.md. Penyimpangan yang tidak
+        dilaporkan lebih mahal daripada penyimpangannya sendiri.
+      - >-
+        Jangan memakai window.prompt / window.confirm / alert sebagai jalan
+        pintas antarmuka. Kalau design.md menyebut komponen dialog, buat
+        komponennya.
+      - >-
+        Uji integrasi tidak boleh memakai basis data yang sama dengan
+        pengembangan. Setup uji wajib menolak jalan kalau alamatnya sama.
+      - >-
+        Laporkan hasil apa adanya: uji yang di-skip disebut di-skip, task yang
+        belum dijalankan tidak dicentang.

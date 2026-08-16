@@ -1,13 +1,16 @@
 // packages/shared/src/index.ts
 //
-// Ini kontrak tipe bersama antara API dan Web.
+// Kontrak tipe bersama antara API dan Web.
 //
-// SENGAJA MASIH KOSONG.
-// Isinya Anda susun sendiri di Sesi 4 (Materi S1.4), diturunkan dari
-// spesifikasi yang Anda tulis di Sesi 3.
+// Aturan yang berlaku sejak Sesi 1: tipe domain HANYA didefinisikan di paket
+// ini. packages/api dan packages/web mengimpor dari sini — tidak pernah
+// menyalin, mendefinisikan ulang, atau membuat versi "mirip" sendiri.
 //
-// Satu aturan yang berlaku sejak sekarang:
-// tipe domain HANYA didefinisikan di berkas ini. Jangan pernah
-// menyalinnya ke packages/api atau packages/web.
+// Isinya diturunkan dari openspec/changes/tasklane-core/ (proposal, specs,
+// design). Kalau tipe di sini dan spesifikasi berbeda, spesifikasi yang menang.
+
+export * from './domain.js';
+export * from './errors.js';
+export * from './api.js';
 
 export const SHARED_PACKAGE_READY = true;

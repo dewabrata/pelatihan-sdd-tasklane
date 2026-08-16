@@ -1,10 +1,64 @@
-:root {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #1f2933;
-  background: #f7f8fa;
+/*
+ * Huruf dan ikon di-bundle lokal, BUKAN dari CDN.
+ *
+ * Berkas desain acuan memuat Inter dan Material Symbols dari CDN Google. Untuk
+ * TaskLane itu tidak ditiru: aplikasinya berjalan on-premise, servernya belum
+ * tentu punya akses internet keluar, dan setiap pemuatan dari CDN memberi tahu
+ * pihak ketiga kapan aplikasi internal dibuka.
+ */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/900.css';
+@import '@fontsource-variable/material-symbols-outlined/index.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    /* Nilai ini datang dari <style> khusus di berkas acuan, bukan dari
+       palet token — di sana `bg-surface` ditimpa oleh #f8fafc. */
+    background-color: #f8fafc;
+    @apply text-on-surface font-sans text-body-md antialiased;
+  }
 }
-body { margin: 0; }
-main { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
-h1 { margin: 0 0 4px; }
-.muted { color: #5a6570; }
-hr { border: 0; border-top: 1px solid #d5d8dc; margin: 24px 0; }
+
+@layer components {
+  /* Ikon Material Symbols. Ukurannya diatur lewat kelas teks pemanggilnya,
+     sama seperti di acuan (text-[16px] di dalam teks, text-[20px] untuk tindakan). */
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined Variable', sans-serif;
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-variation-settings: 'FILL' 0;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* Papan bergulir tanpa memperlihatkan batang gulirnya — dari acuan. */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Lebar kolom dikunci 320px, persis seperti .kanban-col di acuan. Tanpa
+     kunci ini kolom ikut melebar dan papan berhenti terasa seperti Kanban. */
+  .kanban-col {
+    min-width: 320px;
+    max-width: 320px;
+  }
+}
